@@ -1,11 +1,12 @@
-Tableland 0.4.5 test build (Android).
+Tableland 0.4.6 test build (Android).
 
-- Your city shows while you play, with a time-left ring. Picking up shows how long you have to flip it back.
-- Rewards: one smooth reel. Your prize lands right in your city. A loss offers "Try again".
-- Home always has the same buttons. Tap the gift to open it.
-- Shorter first run: name, home city, a 60-second practice, a prize, then Home.
-- Simpler hosting, a night-look replay player, slimmer Settings.
-- Fixes: scrolling and text boxes after watching your city, Glow's face saves, cars keep their distance, no repeated beeping.
-- New rank names: Distracted, Drifting, Here, Present, Grounded, Unplugged, Fully Present, Ghost. Your first rank-up comes much sooner.
+- New app icon (Glow) and a dark animated opening.
+- Countdown says "place your phone upside down on the table", and a badge shows when your phone is upside down.
+- A short "show me" clip before your first countdown shows how to place the phone.
+- Walk your Forever city: neighbors ask small favors and give gifts; daily finds; friends you play with move in.
+- Your city follows the seasons (it's snowy right now).
+- Weekly streak save: miss a day and Glow keeps your streak.
+- Settings > Test day checklist: try each item, tap Works or Something off.
+- Lots of fixes from a full app check.
 
-Installs over 0.4.4.
+Installs over 0.4.5.
