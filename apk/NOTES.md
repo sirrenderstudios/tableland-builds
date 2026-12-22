@@ -1,11 +1,10 @@
-Tableland 0.4.7 test build (Android).
+Tableland 0.4.8 test build (Android).
 
-- 11 languages: English, Spanish, Portuguese, French, German, Italian, Japanese, Korean, Chinese, Hindi, Arabic. Settings > Language (starts on your phone's language).
-- "Just woke up": the morning mission comes first, and Glow asks you to put the phone down for 30 minutes after you wake up.
-- Weekly recap on Sunday evening, with "Share my week".
-- Glow's face changes when you've been away (also on the app icon), then cheers up when you come back.
-- Better welcome questions (solo, friends or family) and more mission ideas.
-- Privacy and help pages linked in Settings.
-- Fixes from a full app check.
+- New app icon. It changes by itself, one step every 24 hours you don't open the app: happy, worried, sad, crying, annoyed, angry. Opening the app makes Glow happy again.
+- Your city really grows now, solo too: from a Hamlet to a Megacity, with every minute your phone is down.
+- New welcome: your name on the town sign and your city's landmark.
+- Moments keep a real picture of your city.
+- Tablets, very large text and long languages fit on every screen.
+- Fixed: the app crashed when you closed it; swiping the cards on Home sometimes opened your gift.
 
-Installs over 0.4.6.
+Installs over 0.4.7.
