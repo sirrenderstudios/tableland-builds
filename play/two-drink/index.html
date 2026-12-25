@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Two-Drink Minimum</title>
+<meta name="claude:search" content="A playable pixel-art comedy club game. Pick one of three shows, watch it, collect stars, cash and fans, then pick a prize and grow the club. A tycoon game in the browser, in portrait.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#131f45;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#stage{position:fixed;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;display:flex;justify-content:center}
+#box{position:relative;height:100%;width:100%;max-width:62vh}
+canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#fffdf3;font:800 26px/1.2 Nunito,ui-rounded,system-ui,sans-serif;background:radial-gradient(circle at 50% 40%,#53182d,#131f45 70%);transition:opacity .4s;text-align:center;padding:24px}
+#load.gone{opacity:0;pointer-events:none}
+#bar{width:240px;height:18px;border-radius:9px;background:#0f1837;overflow:hidden}
+#bar i{display:block;height:100%;width:4%;background:#ffbf4b;border-radius:9px;transition:width .2s}
+#say{font-size:16px;font-weight:600;color:#c1e1ff;max-width:300px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="box"><canvas id="canvas" tabindex="0" aria-label="Two-Drink Minimum"></canvas></div></div>
+<div id="load"><div>Two-Drink Minimum</div><div id="bar"><i></i></div><div id="say">Setting up the room...</div></div>
+<script src="engine.js"></script>
+<script>
+{
+const bar=document.querySelector('#bar i'),say=document.querySelector('#say'),load=document.querySelector('#load');
+const fail=t=>{say.textContent=t;bar.parentNode.style.display='none'};
+const real=window.fetch.bind(window);
+// The engine travels packed, so it is a 9 MB download and not 38.
+const got={};
+const total={'engine.bin':9256059,'pack.bin':6638512};
+const show=()=>{const a=Object.values(got).reduce((x,y)=>x+y,0),b=Object.values(total).reduce((x,y)=>x+y,0);bar.style.width=Math.max(4,Math.min(100,a/b*100))+'%'};
+async function pull(name){
+  const r=await real(name);
+  if(!r.ok)throw new Error(name+' '+r.status);
+  const read=r.body.getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await read.read();if(done)break;parts.push(value);n+=value.length;got[name]=n;show()}
+  return new Blob(parts);
+}
+window.fetch=async(url,opt)=>{
+  const s=String(url&&url.url||url);
+  if(s.endsWith('game.wasm')){
+    const raw=await pull('engine.bin');
+    const head=new Uint8Array(await raw.slice(0,2).arrayBuffer());
+    const out=head[0]===31&&head[1]===139?raw.stream().pipeThrough(new DecompressionStream('gzip')):raw.stream();
+    return new Response(out,{headers:{'Content-Type':'application/wasm'}});
+  }
+  if(s.endsWith('game.pck'))return new Response(await pull('pack.bin'));
+  return real(url,opt);
+};
+const canvas=document.querySelector('#canvas');
+const engine=new Engine({args:[],canvasResizePolicy:0,executable:'game',mainPack:'game.pck',canvas,experimentalVK:false,focusCanvas:true,fileSizes:{'game.pck':6638512,'game.wasm':38034280},ensureCrossOriginIsolationHeaders:false,gdextensionLibs:[],
+  onPrintError:(...a)=>console.warn(...a)});
+const fit=()=>{const b=document.querySelector('#box').getBoundingClientRect(),k=Math.min(3,window.devicePixelRatio||1);canvas.width=Math.round(b.width*k);canvas.height=Math.round(b.height*k)};
+addEventListener('resize',fit);fit();new ResizeObserver(fit).observe(document.querySelector('#box'));
+for(const t of ['touchmove','gesturestart'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
+if(typeof DecompressionStream==='undefined')fail('This needs a newer browser. Update your phone, or open it in Safari.');
+else engine.startGame().then(()=>{load.classList.add('gone');setTimeout(()=>load.remove(),500);canvas.focus()},e=>{console.error(e);fail('It did not start: '+(e&&e.message||e))});
+}
+</script>
+</body>
+</html>
